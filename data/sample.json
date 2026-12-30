@@ -1,0 +1,20 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "text": "Invoice total: 250.00 USD",
+      "tables": [
+        [
+          [
+            "Item",
+            "Amount"
+          ],
+          [
+            "Service",
+            "250.00"
+          ]
+        ]
+      ]
+    }
+  ]
+}
