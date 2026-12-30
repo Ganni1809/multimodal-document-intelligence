@@ -2,7 +2,7 @@
 
 Local PDF text and layout-aware table extraction, optional OCR for scanned pages, provenance-preserving results, and evidence search.
 
-> Portfolio reference implementation. Runs locally using synthetic data and deterministic components. It is not a claimed production deployment or benchmark.
+> Local reference implementation using synthetic data and deterministic components. Production deployment requires additional controls and validation.
 
 ## Architecture
 
@@ -76,3 +76,8 @@ Open http://127.0.0.1:8000/docs. Stop with `docker compose down`.
 - `Dockerfile`, `compose.yaml`: reproducible container entry point
 
 No API keys are required for the default mode. Do not commit real secrets, private documents or production telemetry.
+
+
+## Security and deployment
+
+See [SECURITY.md](SECURITY.md) before running outside localhost. Request size, schema validation and response headers are enforced by the application. Set `PORTFOLIO_API_TOKEN` for authenticated API access (send `Authorization: Bearer <token>`), and `PORTFOLIO_ANALYST_TOKEN` for privileged actions (send via `X-Portfolio-Analyst-Token`). Use distinct random values of at least 32 characters. Do not expose the local demo to untrusted networks. Docker Compose uses reduced privileges and resource limits.

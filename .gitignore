@@ -5,3 +5,10 @@ __pycache__/
 *.db
 .coverage
 .pytest_cache/
+
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12

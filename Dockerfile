@@ -7,4 +7,4 @@ COPY app app
 COPY data data
 USER appuser
 EXPOSE 8000
-CMD ["python","-m","uvicorn","app.main:app","--host","0.0.0.0","--port","8000"]
+CMD ["python","-m","uvicorn","app.main:app","--host","0.0.0.0","--port","8000","--limit-concurrency","16","--timeout-keep-alive","5","--no-access-log"]
